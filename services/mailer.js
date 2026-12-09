@@ -1,29 +1,27 @@
 const nodemailer = require("nodemailer");
 
 const transporter = nodemailer.createTransport({
-    const transporter = nodemailer.createTransport({
-    host: "smtp.gmail.com",
-    port: 587,
-    secure: false,
-    auth: {
-        user: process.env.EMAIL_USER,
-        pass: process.env.EMAIL_PASS,
-    },
-    connectionTimeout: 10000,
-    greetingTimeout: 10000,
-    socketTimeout: 10000,
+  host: "smtp.gmail.com",
+  port: 587,
+  secure: false,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+  connectionTimeout: 10000,
+  greetingTimeout: 10000,
+  socketTimeout: 10000,
 });
 
-
-
 const sendEmail = ({ name, email, subject, message }) => {
-    return transporter.sendMail({
-        from: process.env.EMAIL_USER,
-        to: process.env.RECEIVER_EMAIL,
-        replyTo: email,
-        subject: subject || `Message from ${name}`,
-        html: `<p><b>Name:</b> ${name}</p><p><b>Email:</b> ${email}</p><p>${message}</p>`,
-    });
+  return transporter.sendMail({
+    from: process.env.EMAIL_USER,
+    to: process.env.RECEIVER_EMAIL,
+    replyTo: email,
+    subject: subject || `Message from ${name}`,
+    html: `<p><b>Name:</b> ${name}</p><p><b>Email:</b> ${email}</p><p>${message}</p>`,
+  });
 };
 
 module.exports = { sendEmail };
+ = { sendEmail };
