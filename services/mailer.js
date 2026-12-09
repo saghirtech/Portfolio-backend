@@ -24,4 +24,3 @@ const sendEmail = ({ name, email, subject, message }) => {
 };
 
 module.exports = { sendEmail };
- = { sendEmail };
